@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Dialog,
@@ -76,9 +76,11 @@ export function CardFormDialog({
 
   const selectedTemplate = templates?.find((t) => t.id === selectedTemplateId) ?? null
   const isCustomTemplate = selectedTemplate && !selectedTemplate.isBuiltIn
-  const isBuiltIn = selectedTemplate?.isBuiltIn ?? true
 
-  useEffect(() => {
+  // Reset the form during render whenever the dialog opens/closes or its target changes
+  const [formSource, setFormSource] = useState<{ card: Card | null | undefined; open: boolean } | null>(null)
+  if (!formSource || formSource.card !== card || formSource.open !== open) {
+    setFormSource({ card, open })
     if (card) {
       setCardType(card.cardType)
       setFront(card.front)
@@ -102,7 +104,7 @@ export function CardFormDialog({
       setMedia(EMPTY_MEDIA)
       setFieldValues({})
     }
-  }, [card, open])
+  }
 
   const handleTemplateChange = (templateId: string) => {
     setSelectedTemplateId(templateId)

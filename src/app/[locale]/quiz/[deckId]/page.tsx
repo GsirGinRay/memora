@@ -237,12 +237,14 @@ export default function QuizPage() {
         </div>
       )}
 
+      {/* Keyed by card so each question starts with fresh state */}
       {quizType === 'typing' && currentCard && (
-        <TypingQuiz card={currentCard} onAnswer={handleAnswer} />
+        <TypingQuiz key={currentCard.id} card={currentCard} onAnswer={handleAnswer} />
       )}
 
       {quizType === 'multiple_choice' && currentCard && (
         <MultipleChoiceQuiz
+          key={currentCard.id}
           card={currentCard}
           allCards={cards}
           onAnswer={handleAnswer}
@@ -251,6 +253,7 @@ export default function QuizPage() {
 
       {quizType === 'true_false' && currentCard && (
         <TrueFalseQuiz
+          key={currentCard.id}
           card={currentCard}
           allCards={cards}
           onAnswer={handleAnswer}
@@ -265,7 +268,7 @@ export default function QuizPage() {
       )}
 
       {quizType === 'spelling' && currentCard && (
-        <SpellingQuiz card={currentCard} onAnswer={handleAnswer} />
+        <SpellingQuiz key={currentCard.id} card={currentCard} onAnswer={handleAnswer} />
       )}
     </div>
   )
