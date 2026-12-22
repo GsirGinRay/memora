@@ -60,7 +60,6 @@ export function SpellingQuiz({ card, onAnswer }: SpellingQuizProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          autoFocus
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           placeholder="Type what you hear..."

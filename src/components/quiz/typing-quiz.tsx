@@ -47,7 +47,6 @@ export function TypingQuiz({ card, onAnswer }: TypingQuizProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          autoFocus
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           placeholder={t('yourAnswer')}
