@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Dialog,
@@ -10,16 +10,12 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { ImageUpload } from './image-upload'
 import { OcclusionCanvas } from './occlusion-canvas'
 import { OcclusionToolbar } from './occlusion-toolbar'
-import { OcclusionRectList } from './occlusion-rect-list'
 import { useOcclusionStore } from '@/stores/occlusion-store'
 import { useCreateImageOcclusionCards } from '@/hooks/use-cards'
 import { toast } from 'sonner'
-import { useState } from 'react'
 
 interface ImageOcclusionEditorProps {
   open: boolean
@@ -44,11 +40,14 @@ export function ImageOcclusionEditor({
   const createCards = useCreateImageOcclusionCards()
 
   useEffect(() => {
-    if (!open) {
-      reset()
-      setTags('')
-    }
+    if (!open) reset()
   }, [open, reset])
+
+  const [prevOpen, setPrevOpen] = useState(open)
+  if (open !== prevOpen) {
+    setPrevOpen(open)
+    if (!open) setTags('')
+  }
 
   const canSave = imageUrl && rects.length > 0
 

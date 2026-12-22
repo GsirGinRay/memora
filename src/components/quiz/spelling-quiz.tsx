@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -20,17 +20,13 @@ export function SpellingQuiz({ card, onAnswer }: SpellingQuizProps) {
   const [answer, setAnswer] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [isCorrect, setIsCorrect] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    setAnswer('')
-    setSubmitted(false)
-    inputRef.current?.focus()
     // Auto-play TTS on new card
     if (isWebSpeechSupported()) {
       speak(card.back)
     }
-  }, [card.id, card.back])
+  }, [card.back])
 
   const handlePlayAudio = () => {
     speak(card.back)
@@ -64,7 +60,6 @@ export function SpellingQuiz({ card, onAnswer }: SpellingQuizProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          ref={inputRef}
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           placeholder="Type what you hear..."

@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { CheckCircle2, XCircle } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Card as CardType } from '@/types/database'
 
@@ -24,7 +24,7 @@ export function TrueFalseQuiz({
   const [submitted, setSubmitted] = useState(false)
 
   // 50% chance of showing correct answer, 50% wrong
-  const { displayedAnswer, isStatementTrue } = useMemo(() => {
+  const [{ displayedAnswer, isStatementTrue }] = useState(() => {
     const showCorrect = Math.random() > 0.5
     if (showCorrect) {
       return { displayedAnswer: card.back, isStatementTrue: true }
@@ -39,12 +39,7 @@ export function TrueFalseQuiz({
 
     const randomWrong = wrongAnswers[Math.floor(Math.random() * wrongAnswers.length)]
     return { displayedAnswer: randomWrong, isStatementTrue: false }
-  }, [card, allCards])
-
-  useEffect(() => {
-    setSelected(null)
-    setSubmitted(false)
-  }, [card.id])
+  })
 
   const handleSelect = (value: boolean) => {
     if (submitted) return

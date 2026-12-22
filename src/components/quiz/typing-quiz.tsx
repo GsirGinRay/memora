@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -20,13 +20,6 @@ export function TypingQuiz({ card, onAnswer }: TypingQuizProps) {
   const [answer, setAnswer] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [isCorrect, setIsCorrect] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    setAnswer('')
-    setSubmitted(false)
-    inputRef.current?.focus()
-  }, [card.id])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,7 +47,6 @@ export function TypingQuiz({ card, onAnswer }: TypingQuizProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          ref={inputRef}
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           placeholder={t('yourAnswer')}

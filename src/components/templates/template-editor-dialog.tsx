@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Dialog,
@@ -43,7 +43,10 @@ export function TemplateEditorDialog({
   const [ttsEnabled, setTtsEnabled] = useState(false)
   const [ttsLang, setTtsLang] = useState<'en' | 'zh-TW'>('en')
 
-  useEffect(() => {
+  // Reset the form during render whenever the dialog opens/closes or its target changes
+  const [formSource, setFormSource] = useState<{ template: CardTemplate | null | undefined; open: boolean } | null>(null)
+  if (!formSource || formSource.template !== template || formSource.open !== open) {
+    setFormSource({ template, open })
     if (template) {
       setName(template.name)
       setDescription(template.description ?? '')
@@ -63,7 +66,7 @@ export function TemplateEditorDialog({
       setTtsEnabled(false)
       setTtsLang('en')
     }
-  }, [template, open])
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

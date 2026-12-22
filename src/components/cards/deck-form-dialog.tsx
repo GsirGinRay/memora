@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   Dialog,
@@ -40,7 +40,10 @@ export function DeckFormDialog({
   const [description, setDescription] = useState('')
   const [color, setColor] = useState(COLORS[0])
 
-  useEffect(() => {
+  // Reset the form during render whenever the dialog opens/closes or its target changes
+  const [formSource, setFormSource] = useState<{ deck: Deck | null | undefined; open: boolean } | null>(null)
+  if (!formSource || formSource.deck !== deck || formSource.open !== open) {
+    setFormSource({ deck, open })
     if (deck) {
       setName(deck.name)
       setDescription(deck.description ?? '')
@@ -50,7 +53,7 @@ export function DeckFormDialog({
       setDescription('')
       setColor(COLORS[0])
     }
-  }, [deck, open])
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

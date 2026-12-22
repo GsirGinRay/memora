@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -33,11 +33,6 @@ export function MultipleChoiceQuiz({
     const shuffledDistractors = shuffleArray(distractors).slice(0, 3)
     return shuffleArray([card.back, ...shuffledDistractors])
   }, [card, allCards])
-
-  useEffect(() => {
-    setSelected(null)
-    setSubmitted(false)
-  }, [card.id])
 
   const handleSelect = (option: string) => {
     if (submitted) return

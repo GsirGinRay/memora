@@ -54,7 +54,8 @@ export default function StudyPage() {
   const [cardsStudied, setCardsStudied] = useState(0)
   const [correctCount, setCorrectCount] = useState(0)
   const [sessionStart] = useState(() => Date.now())
-  const cardStartRef = useRef(Date.now())
+  const [totalTime, setTotalTime] = useState(0)
+  const cardStartRef = useRef(sessionStart)
   const studyAreaRef = useRef<HTMLDivElement>(null)
 
   const currentStudyCard = queue?.[currentIndex]
@@ -77,7 +78,8 @@ export default function StudyPage() {
     (rating: Rating) => {
       if (!currentStudyCard) return
 
-      const durationMs = Date.now() - cardStartRef.current
+      const now = Date.now()
+      const durationMs = now - cardStartRef.current
 
       if (!isCramMode) {
         submitReview.mutate({
@@ -94,9 +96,10 @@ export default function StudyPage() {
 
       setFlipped(false)
       setCurrentIndex((prev) => prev + 1)
-      cardStartRef.current = Date.now()
+      setTotalTime(now - sessionStart)
+      cardStartRef.current = now
     },
-    [currentStudyCard, submitReview, isCramMode]
+    [currentStudyCard, submitReview, isCramMode, sessionStart]
   )
 
   const swipeHandlers = useSwipe(studyAreaRef, {
@@ -144,7 +147,7 @@ export default function StudyPage() {
           <StudyComplete
             cardsStudied={cardsStudied}
             correctCount={correctCount}
-            totalTime={Date.now() - sessionStart}
+            totalTime={totalTime}
             deckId={deckId}
           />
         ) : (
